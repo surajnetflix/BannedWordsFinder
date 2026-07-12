@@ -1,0 +1,11 @@
+{
+  "name": "banned-words-finder",
+  "version": "1.0.0",
+  "description": "GitHub Action that fails a PR/push when banned words appear in the diff (diff-only).",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "surajnetflix"
+}

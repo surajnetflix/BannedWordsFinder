@@ -1,0 +1,38 @@
+name: 'Banned Words Finder'
+description: 'Fails a pull request or push when banned words appear in the added lines of the diff (diff-only, never scans the whole repo).'
+author: 'surajnetflix'
+branding:
+  icon: 'alert-triangle'
+  color: 'red'
+
+inputs:
+  token:
+    description: 'GitHub token used to read the PR / commit diff through the REST API.'
+    required: false
+    default: ${{ github.token }}
+  banned-words:
+    description: 'Comma-separated list of words to look for in added diff lines.'
+    required: false
+    default: 'Nvidia,Tesla,Microsoft,Google,Anthropic'
+  case-sensitive:
+    description: 'Match banned words case-sensitively (default: false).'
+    required: false
+    default: 'false'
+  whole-word:
+    description: 'Only match whole words using word boundaries (default: true).'
+    required: false
+    default: 'true'
+  fail-on-match:
+    description: 'Fail the job when a banned word is found. Set to "false" to warn only.'
+    required: false
+    default: 'true'
+
+outputs:
+  found:
+    description: '"true" when at least one banned word was found in the diff.'
+  count:
+    description: 'Number of banned-word occurrences found in the diff.'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
