@@ -1,2 +1,3 @@
 # BannedWordsFinder
 dummy workflow
+test
